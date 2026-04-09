@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Tripesh Global - The World's Premier Fashion Marketplace"/>
+  <meta name="theme-color" content="#0a0a0a"/>
+  <title>Tripesh Global | World Fashion Marketplace</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- SECURITY BANNER -->
+<div class="security-bar">
+  <span>🔒 256-bit SSL Encrypted</span>
+  <span>✦</span>
+  <span>🛡️ Fraud Protection</span>
+  <span>✦</span>
+  <span>🔐 2FA Enabled</span>
+  <span>✦</span>
+  <span>📦 Secure Shipping Worldwide</span>
+</div>
+
+<!-- HEADER -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <div class="header-left">
+      <button class="menu-btn" onclick="toggleMenu()">☰</button>
+      <nav class="main-nav" id="mainNav">
+        <a href="#" class="nav-link">Women</a>
+        <a href="#" class="nav-link">Men</a>
+        <a href="#" class="nav-link">Kids</a>
+        <a href="#" class="nav-link">Luxury</a>
+        <a href="#" class="nav-link">Sale</a>
+      </nav>
+    </div>
+
+    <div class="logo-wrap">
+      <a href="#" class="logo">
+        <span class="logo-t">T</span>RIPESH
+        <span class="logo-sub">GLOBAL</span>
+      </a>
+    </div>
+
+    <div class="header-right">
+      <div class="search-wrap">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search fashion..."/>
+        <button class="search-btn" onclick="searchProducts()">⌕</button>
+      </div>
+      <button class="icon-btn" onclick="toggleWishlist()" title="Wishlist">♡ <span class="badge" id="wishlistCount">0</span></button>
+      <button class="icon-btn" onclick="toggleAccountPanel()" title="Account">👤</button>
+      <button class="icon-btn cart-btn" onclick="toggleCart()" title="Cart">
+        🛒 <span class="badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-overlay"></div>
+    <div class="grain"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">New Season 2026</p>
+    <h1 class="hero-title">
+      Dress the<br/>
+      <em>World.</em>
+    </h1>
+    <p class="hero-sub">Premium fashion from 10,000+ brands. Delivered everywhere.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="scrollToProducts()">Shop Now</button>
+      <button class="btn-ghost">View Lookbook</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">2M+</span><span class="stat-label">Customers</span></div>
+      <div class="stat"><span class="stat-num">180</span><span class="stat-label">Countries</span></div>
+      <div class="stat"><span class="stat-num">10K+</span><span class="stat-label">Brands</span></div>
+    </div>
+  </div>
+  <div class="hero-scroll">scroll ↓</div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories">
+  <div class="container">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="cat-grid">
+      <div class="cat-card" onclick="filterCategory('women')">
+        <div class="cat-img" style="background:linear-gradient(135deg,#c9a96e,#8b6914)"></div>
+        <span class="cat-name">Women</span>
+      </div>
+      <div class="cat-card" onclick="filterCategory('men')">
+        <div class="cat-img" style="background:linear-gradient(135deg,#2c3e50,#3498db)"></div>
+        <span class="cat-name">Men</span>
+      </div>
+      <div class="cat-card" onclick="filterCategory('kids')">
+        <div class="cat-img" style="background:linear-gradient(135deg,#ff9a9e,#fad0c4)"></div>
+        <span class="cat-name">Kids</span>
+      </div>
+      <div class="cat-card" onclick="filterCategory('luxury')">
+        <div class="cat-img" style="background:linear-gradient(135deg,#1a1a2e,#c9a96e)"></div>
+        <span class="cat-name">Luxury</span>
+      </div>
+      <div class="cat-card" onclick="filterCategory('activewear')">
+        <div class="cat-img" style="background:linear-gradient(135deg,#11998e,#38ef7d)"></div>
+        <span class="cat-name">Activewear</span>
+      </div>
+      <div class="cat-card" onclick="filterCategory('accessories')">
+        <div class="cat-img" style="background:linear-gradient(135deg,#614385,#516395)"></div>
+        <span class="cat-name">Accessories</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLASH SALE BANNER -->
+<div class="flash-sale">
+  <div class="flash-inner">
+    <span class="flash-label">⚡ FLASH SALE</span>
+    <span class="flash-text">Up to 70% OFF — Ends in:</span>
+    <div class="countdown" id="countdown">
+      <span id="hours">00</span>h
+      <span id="minutes">00</span>m
+      <span id="seconds">00</span>s
+    </div>
+    <button class="flash-btn" onclick="scrollToProducts()">Shop Sale</button>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="productsSection">
+  <div class="container">
+    <div class="products-header">
+      <h2 class="section-title">Featured Collection</h2>
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+        <button class="filter-btn" onclick="filterProducts('women', this)">Women</button>
+        <button class="filter-btn" onclick="filterProducts('men', this)">Men</button>
+        <button class="filter-btn" onclick="filterProducts('luxury', this)">Luxury</button>
+        <button class="filter-btn" onclick="filterProducts('sale', this)">Sale</button>
+      </div>
+      <div class="sort-wrap">
+        <select class="sort-select" onchange="sortProducts(this.value)">
+          <option value="featured">Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="newest">Newest</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+    <button class="load-more" onclick="loadMore()">Load More Products</button>
+  </div>
+</section>
+
+<!-- TRUST BADGES -->
+<section class="trust-section">
+  <div class="container">
+    <div class="trust-grid">
+      <div class="trust-item">
+        <div class="trust-icon">🚚</div>
+        <h4>Free Shipping</h4>
+        <p>On orders over $50 worldwide</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">↩️</div>
+        <h4>Free Returns</h4>
+        <p>30-day hassle-free returns</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">🔒</div>
+        <h4>Secure Payment</h4>
+        <p>256-bit SSL encryption</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">🏆</div>
+        <h4>Authenticity</h4>
+        <p>100% verified genuine products</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">💬</div>
+        <h4>24/7 Support</h4>
+        <p>Always here to help you</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="container">
+    <div class="newsletter-inner">
+      <h2>Join the Tripesh Community</h2>
+      <p>Get exclusive deals, new arrivals, and style inspiration</p>
+      <div class="newsletter-form">
+        <input type="email" id="emailInput" placeholder="Your email address" class="nl-input"/>
+        <button class="btn-primary" onclick="subscribeNewsletter()">Subscribe</button>
+      </div>
+      <p class="nl-note">🔒 We never share your data. Unsubscribe anytime.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo footer-logo">
+          <span class="logo-t">T</span>RIPESH <span class="logo-sub">GLOBAL</span>
+        </div>
+        <p>The world's premier fashion marketplace. Premium clothing for everyone, everywhere.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">TikTok</a>
+          <a href="#" class="social-link">Instagram</a>
+          <a href="#" class="social-link">Facebook</a>
+          <a href="#" class="social-link">YouTube</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Shop</h5>
+        <a href="#">Women's Fashion</a>
+        <a href="#">Men's Fashion</a>
+        <a href="#">Kids</a>
+        <a href="#">Luxury</a>
+        <a href="#">Sale</a>
+      </div>
+      <div class="footer-col">
+        <h5>Help</h5>
+        <a href="#">Track Order</a>
+        <a href="#">Returns</a>
+        <a href="#">Size Guide</a>
+        <a href="#">FAQ</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div class="footer-col">
+        <h5>Security & Legal</h5>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Security Center</a>
+        <a href="#">Fraud Protection</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Tripesh Global. All rights reserved.</p>
+      <div class="payment-icons">
+        <span class="pay-icon">VISA</span>
+        <span class="pay-icon">MC</span>
+        <span class="pay-icon">AMEX</span>
+        <span class="pay-icon">PayPal</span>
+        <span class="pay-icon">Apple Pay</span>
+        <span class="pay-icon">Google Pay</span>
+        <span class="pay-icon">Crypto</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>Your Bag <span id="cartItemCount">(0)</span></h3>
+    <button onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">Your bag is empty</div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-subtotal">
+      <span>Subtotal</span>
+      <span id="cartTotal">$0.00</span>
+    </div>
+    <button class="btn-primary full-width" onclick="checkout()">Secure Checkout 🔒</button>
+    <p class="cart-security">🛡️ Protected by Tripesh Security Shield</p>
+  </div>
+</aside>
+
+<!-- ACCOUNT PANEL -->
+<div class="modal-overlay" id="accountOverlay" onclick="toggleAccountPanel()"></div>
+<div class="account-panel" id="accountPanel">
+  <button class="close-panel" onclick="toggleAccountPanel()">✕</button>
+  <div id="loginForm">
+    <h3>Welcome Back</h3>
+    <p class="panel-sub">Sign in to your Tripesh account</p>
+    <input type="email" class="form-input" placeholder="Email address" id="loginEmail"/>
+    <input type="password" class="form-input" placeholder="Password" id="loginPassword"/>
+    <div class="security-note">🔒 Protected by 256-bit SSL</div>
+    <button class="btn-primary full-width" onclick="login()">Sign In</button>
+    <div class="divider">or</div>
+    <button class="btn-social" onclick="socialLogin('Google')">Continue with Google</button>
+    <button class="btn-social" onclick="socialLogin('Apple')">Continue with Apple</button>
+    <p class="switch-auth">Don't have an account? <a href="#" onclick="showRegister()">Create one</a></p>
+    <div class="security-features">
+      <span>🔐 2FA Available</span>
+      <span>🛡️ Fraud Protected</span>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="productOverlay" onclick="closeProduct()"></div>
+<div class="product-modal" id="productModal">
+  <button class="close-panel" onclick="closeProduct()">✕</button>
+  <div class="product-modal-inner" id="productModalContent"></div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
